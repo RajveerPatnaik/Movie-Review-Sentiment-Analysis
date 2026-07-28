@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sentiment Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎬 Movie Review Sentiment Analysis</h1>
+
+        <p class="subtitle">
+            Enter a movie review below and click <b>Predict</b>.
+            The system automatically uses the best trained machine learning model.
+        </p>
+
+        <form action="/predict" method="POST">
+
+            <textarea
+                name="review"
+                rows="10"
+                placeholder="Type your movie review here..."
+                required>{{ review if review else '' }}</textarea>
+
+            <button type="submit">
+                Predict Sentiment
+            </button>
+
+        </form>
+
+        {% if prediction %}
+
+        <div class="result">
+
+            <h2>Prediction Result</h2>
+
+            <p>
+                <strong>Best Model Used:</strong>
+                {{ model_name }}
+            </p>
+
+            <p>
+                <strong>Predicted Sentiment:</strong>
+
+                {% if prediction == "positive" %}
+                    <span class="positive">😊 Positive</span>
+                {% else %}
+                    <span class="negative">😞 Negative</span>
+                {% endif %}
+
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
